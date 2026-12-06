@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SV360 - Il centralino intelligente per studi di commercialisti</title>
+    <meta name="description" content="I tuoi clienti chiamano, l'assistente IA risponde, tu approvi. Nessuna chiamata persa, nessuna risposta senza il tuo ok. 10 chiamate di prova gratis.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        h1, h2, .amb h2 { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -0.01em; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif; line-height: 1.6; color: #0b1f2a; }
+
+        header { background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%); color: white; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .narrow { max-width: 820px; }
+        header .container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; }
+        .logo { font-size: 1.5rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; color: white; text-decoration: none; }
+        .logo-icon { width: 32px; height: 32px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.7rem; color: #0f766e; }
+        nav { display: flex; align-items: center; }
+        nav a { color: white; text-decoration: none; margin-left: 1.5rem; transition: opacity .3s; font-size: 0.95rem; }
+        nav a:hover { opacity: .8; }
+
+        .btn { padding: 0.85rem 1.75rem; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-block; transition: all .3s; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; text-align: center; }
+        .btn-blue { background: #0f766e; color: white; }
+        .btn-blue:hover { background: #134e4a; transform: translateY(-2px); box-shadow: 0 8px 16px rgba(15,118,110,.3); }
+        .btn-outline { background: white; color: #0f766e; border: 2px solid #0f766e; }
+        .btn-outline:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(15,118,110,.2); }
+        .btn-white { background: white; color: #0f766e; }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,.2); }
+        .btn-ghost { background: transparent; color: white; border: 2px solid white; }
+        .btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+        .btn-orange { background: #ea580c; color: white; }
+        .btn-orange:hover { background: #c2410c; }
+
+        section { padding: 5rem 0; }
+        h2.title { font-size: 2.25rem; text-align: center; margin-bottom: 1rem; line-height: 1.2; }
+        p.subtitle { text-align: center; color: #5b6b73; font-size: 1.1rem; max-width: 680px; margin: 0 auto 3rem; }
+        .eyebrow { display: block; text-align: center; color: #0f766e; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; }
+
+        /* Hero */
+        .hero { background: linear-gradient(180deg, #faf7f2 0%, #f3eee6 100%); padding: 5.5rem 0 4.5rem; text-align: center; }
+        .hero h1 { font-size: 3.25rem; line-height: 1.15; margin-bottom: 1.25rem; font-weight: 800; }
+        .hero h1 span { color: #0f766e; }
+        .hero p.lead { font-size: 1.25rem; color: #5b6b73; max-width: 720px; margin: 0 auto 2rem; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .reassure { color: #44535b; font-size: .98rem; }
+        .reassure strong { color: #065f46; background: #ecfdf5; padding: .15rem .6rem; border-radius: 20px; }
+
+        /* Problema */
+        .pain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+        .pain { background: #faf7f2; border-left: 4px solid #ef4444; border-radius: 12px; padding: 1.5rem; }
+        .pain .ico { font-size: 1.75rem; margin-bottom: .5rem; }
+        .pain p { color: #44535b; font-size: .98rem; }
+        .pain-close { text-align: center; margin-top: 2.5rem; font-size: 1.2rem; font-weight: 600; color: #134e4a; }
+
+        /* Come funziona */
+        .how { background: #faf7f2; }
+        .how-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+        .steps { counter-reset: step; list-style: none; }
+        .steps li { counter-increment: step; display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+        .steps li:before { content: counter(step); flex: 0 0 44px; height: 44px; background: #0f766e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem; }
+        .steps strong { display: block; margin-bottom: .15rem; }
+        .steps span { color: #5b6b73; font-size: .95rem; }
+        .video { background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%); border-radius: 16px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; color: white; text-align: center; overflow: hidden; }
+        .video iframe, .video video { width: 100%; height: 100%; border: 0; }
+        .video .ph { padding: 1.5rem; }
+        .video .ph .play { font-size: 3rem; display: block; margin-bottom: .5rem; }
+
+        .clip { margin-top:.4rem; background:none; border:none; color:#0f766e; font-weight:600; font-size:.88rem; cursor:pointer; padding:0; font-family:inherit; }
+        .clip:hover { text-decoration:underline; }
+        .steps li.active strong { color:#0f766e; }
+
+        /* Controllo */
+        .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+        .control-card { padding: 1.75rem; border: 2px solid #e7e1d6; border-radius: 12px; transition: all .3s; }
+        .control-card:hover { border-color: #0f766e; transform: translateY(-6px); box-shadow: 0 12px 24px rgba(15,118,110,.12); }
+        .control-card.main { background: #f0fdfa; border-color: #0f766e; grid-column: 1 / -1; display: flex; gap: 1.25rem; align-items: center; }
+        .control-card .ico { font-size: 2rem; }
+        .control-card h3 { margin-bottom: .35rem; }
+        .control-card p { color: #5b6b73; font-size: .95rem; }
+        .privacy-line { margin-top: 2rem; text-align: center; color: #5b6b73; font-size: .92rem; }
+
+        /* Cosa gestisce */
+        .handles { background: #faf7f2; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .feature-card { background: white; padding: 1.75rem; border-radius: 12px; border-left: 4px solid #0f766e; }
+        .feature-card .ico { font-size: 1.8rem; margin-bottom: .5rem; }
+        .feature-card h3 { margin-bottom: .5rem; }
+        .feature-card .q { color: #5b6b73; font-size: .93rem; font-style: italic; }
+        .plus { margin-top: 2rem; background: linear-gradient(135deg, #ffedd5, #fed7aa); border-radius: 12px; padding: 1.5rem 2rem; display: flex; gap: 1rem; align-items: center; }
+        .plus .badge { background: #ea580c; color: white; font-weight: 700; font-size: .8rem; padding: .25rem .8rem; border-radius: 20px; white-space: nowrap; }
+
+        /* Prezzo */
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,.1); border: 2px solid #e7e1d6; transition: all .3s; position: relative; text-align: center; }
+        .card:hover { border-color: #0f766e; transform: translateY(-8px); box-shadow: 0 12px 24px rgba(15,118,110,.15); }
+        .card.featured { border-color: #0f766e; box-shadow: 0 12px 24px rgba(15,118,110,.2); }
+        .card .tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #0f766e; color: white; padding: .3rem 1rem; border-radius: 20px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+        .card h3 { margin-bottom: .25rem; }
+        .card .big { font-size: 2.4rem; font-weight: bold; color: #0f766e; margin: .5rem 0; }
+        .card .big small { font-size: 1rem; color: #5b6b73; font-weight: normal; }
+        .card .desc { color: #5b6b73; font-size: .93rem; }
+        .price-points { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin: 2.5rem 0 0; }
+        .price-points span { color: #44535b; font-size: .98rem; }
+        .price-points span:before { content: "✓ "; color: #0f9d58; font-weight: bold; }
+        .example { margin: 2.5rem auto 0; max-width: 680px; background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%); color: white; border-radius: 16px; padding: 2rem; text-align: center; }
+        .example .line { font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; }
+        .example p { opacity: .9; }
+
+        /* Prova sociale */
+        .proof { background: #faf7f2; }
+        .quote { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,.08); }
+        .quote blockquote { font-size: 1.15rem; margin-bottom: 1rem; }
+        .quote cite { color: #5b6b73; font-style: normal; font-size: .95rem; }
+        .proof-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: #0f766e; }
+        .stat-label { color: #5b6b73; font-size: .95rem; }
+
+        /* FAQ */
+        details { background: white; border: 1px solid #e7e1d6; border-radius: 10px; padding: 1.1rem 1.5rem; margin-bottom: 1rem; }
+        summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+        summary::-webkit-details-marker { display: none; }
+        summary:after { content: "+"; color: #0f766e; font-size: 1.4rem; line-height: 1; }
+        details[open] summary:after { content: "−"; }
+        details p { margin-top: .75rem; color: #5b6b73; }
+
+        /* Referral */
+        .referral { background: #f0fdfa; padding: 3rem 0; }
+        .ref-box { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+        .ref-box h3 { font-size: 1.5rem; margin-bottom: .25rem; }
+        .ref-box p { color: #44535b; }
+
+        /* Ambasciatori */
+        .amb { background: #0b1f2a; color: white; }
+        .amb-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .amb h2 { font-size: 2rem; margin-bottom: .75rem; line-height: 1.2; }
+        .amb .big20 { display: inline-block; background: #ea580c; color: white; font-weight: 800; padding: .2rem .8rem; border-radius: 8px; }
+        .amb p { opacity: .85; margin-bottom: 1rem; }
+        .amb ul { list-style: none; margin-bottom: 1.5rem; }
+        .amb li { padding: .35rem 0; opacity: .9; }
+        .amb li:before { content: "→ "; color: #ea580c; font-weight: bold; }
+        .amb form { background: white; color: #0b1f2a; padding: 1.75rem; border-radius: 16px; display: grid; gap: 1rem; }
+        label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: .3rem; }
+        input, select, textarea { width: 100%; padding: .7rem; border: 2px solid #e7e1d6; border-radius: 8px; font-size: 1rem; font-family: inherit; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: #0f766e; }
+        .consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; color: #5b6b73; }
+        .consent input { width: auto; margin-top: .3rem; }
+        .consent label { font-weight: normal; margin: 0; }
+        .form-msg { display: none; padding: .9rem; border-radius: 8px; background: #ecfdf5; color: #065f46; text-align: center; font-size: .92rem; }
+
+        /* Chiusura */
+        .closing { background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%); color: white; text-align: center; }
+        .closing h2 { font-size: 2.25rem; margin-bottom: .75rem; }
+        .closing p { opacity: .9; margin-bottom: 2rem; }
+        .closing .hero-buttons { margin-bottom: 2rem; }
+        .contacts { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; opacity: .95; }
+        .contacts a { color: white; }
+
+        footer { background: #07141b; color: white; padding: 2rem 0; text-align: center; }
+        footer p { opacity: .8; }
+        footer a { color: white; }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.1rem; }
+            h2.title, .closing h2 { font-size: 1.75rem; }
+            .how-wrap, .amb-wrap { grid-template-columns: 1fr; }
+            .control-card.main { flex-direction: column; text-align: center; }
+            header .container { flex-direction: column; gap: .75rem; }
+            nav { flex-wrap: wrap; justify-content: center; gap: .5rem 1rem; }
+            nav a { margin-left: 0; }
+            section { padding: 3.5rem 0; }
+            .plus { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a class="logo" href="/"><div class="logo-icon">SV</div>SV360</a>
+            <nav>
+                <a href="#come-funziona">Come funziona</a>
+                <a href="#controllo">Controllo</a>
+                <a href="#prezzo">Prezzo</a>
+                <a href="#faq">FAQ</a>
+                <a href="#ambasciatori">Ambasciatori</a>
+                <a href="#call" data-booking class="btn btn-orange" style="padding:.5rem 1.1rem; margin-left:1.5rem;">Prenota una call</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 1. APERTURA -->
+    <section class="hero">
+        <div class="container">
+            <h1>I tuoi clienti chiamano.<br>L'assistente risponde.<br><span>Tu approvi.</span></h1>
+            <p class="lead">Il centralino intelligente per studi di commercialisti: nessuna chiamata persa, nessuna risposta senza il tuo ok.</p>
+            <div class="hero-buttons">
+                <a href="#" data-demo class="btn btn-blue">📞 Chiama il numero demo</a>
+                <a href="#" data-booking class="btn btn-outline">Prenota una call di 15 minuti</a>
+            </div>
+            <p class="reassure">Senza abbonamento, paghi solo le chiamate gestite. <strong>10 chiamate di prova gratis</strong></p>
+        </div>
+    </section>
+
+    <!-- 2. PROBLEMA -->
+    <section>
+        <div class="container">
+            <span class="eyebrow">Ti riconosci?</span>
+            <h2 class="title">Il telefono dello studio non smette mai di squillare</h2>
+            <p class="subtitle">Sempre nei momenti peggiori.</p>
+            <div class="pain-grid">
+                <div class="pain"><div class="ico">📞</div><p>Il telefono squilla proprio durante le scadenze, quando nessuno ha il tempo di rispondere.</p></div>
+                <div class="pain"><div class="ico">🔁</div><p>I clienti richiamano per la stessa domanda: la data dell'F24, il documento da mandare, lo stato della pratica.</p></div>
+                <div class="pain"><div class="ico">😩</div><p>I collaboratori vengono interrotti di continuo e perdono il filo di quello che stavano facendo.</p></div>
+                <div class="pain"><div class="ico">🌙</div><p>Le chiamate fuori orario si perdono, e con loro qualche potenziale nuovo cliente.</p></div>
+            </div>
+            <p class="pain-close">Per tutto questo non serve una segretaria in più. Serve un filtro che risponde e lascia a te l'ultima parola.</p>
+        </div>
+    </section>
+
+    <!-- 3. COME FUNZIONA -->
+    <section class="how" id="come-funziona">
+        <div class="container">
+            <span class="eyebrow">Come funziona</span>
+            <h2 class="title">Quattro passi, nessuno senza di te</h2>
+            <p class="subtitle">Il tuo studio resta sempre al centro: l'assistente prepara, tu decidi.</p>
+            <div class="how-wrap">
+                <ol class="steps">
+                    <li><div><strong>Il cliente chiama il numero dello studio</strong><span>Anche fuori orario, anche in piena scadenza.</span><button type="button" class="clip" data-clip="0">▶ Guarda questo passaggio</button></div></li>
+                    <li><div><strong>L'assistente IA risponde e prepara una bozza</strong><span>Capisce la richiesta e scrive una proposta di risposta.</span><button type="button" class="clip" data-clip="1">▶ Guarda questo passaggio</button></div></li>
+                    <li><div><strong>Lo studio riceve la bozza</strong><span>La approva così com'è oppure la modifica prima dell'invio.</span><button type="button" class="clip" data-clip="2">▶ Guarda questo passaggio</button></div></li>
+                    <li><div><strong>Il cliente viene richiamato con la risposta</strong><span>E la riceve anche per iscritto, così resta agli atti.</span><button type="button" class="clip" data-clip="3">▶ Guarda questo passaggio</button></div></li>
+                </ol>
+                <div class="video" id="videoBox">
+                    <div class="ph"><span class="play">▶</span><strong>Video di presentazione</strong><br><small>Guarda come risponde l'assistente</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CONTROLLO -->
+    <section id="controllo">
+        <div class="container">
+            <span class="eyebrow">Controllo e responsabilità</span>
+            <h2 class="title">Decidi tu. Sempre.</h2>
+            <p class="subtitle">Sei un professionista e rispondi di ciò che dici ai clienti. Per questo ogni passaggio è nelle tue mani.</p>
+            <div class="control-grid">
+                <div class="control-card main">
+                    <div class="ico">✅</div>
+                    <div><h3>Nessuna risposta parte senza l'approvazione dello studio</h3><p>L'assistente prepara soltanto una bozza. Fino al tuo ok, al cliente non arriva nulla.</p></div>
+                </div>
+                <div class="control-card"><div class="ico">📋</div><h3>Whitelist</h3><p>Rispondi solo ai numeri dei tuoi clienti. Gli altri non attivano nulla.</p></div>
+                <div class="control-card"><div class="ico">🎚️</div><h3>Tetto di chiamate</h3><p>Imposti un limite giornaliero o mensile per tenere i costi sotto controllo.</p></div>
+                <div class="control-card"><div class="ico">🗂️</div><h3>Storico completo</h3><p>Ogni chiamata e ogni risposta sono sempre consultabili.</p></div>
+            </div>
+            <p class="privacy-line" id="privacy-note">🔒 Privacy e dati: trattamento conforme al GDPR. <span id="dataLocation"></span></p>
+        </div>
+    </section>
+
+    <!-- 5. COSA GESTISCE -->
+    <section class="handles">
+        <div class="container">
+            <span class="eyebrow">Cosa può gestire</span>
+            <h2 class="title">Le domande che ricevi ogni giorno</h2>
+            <p class="subtitle">Le richieste ripetitive che oggi fanno perdere tempo allo studio.</p>
+            <div class="features-grid">
+                <div class="feature-card"><div class="ico">🗓️</div><h3>Scadenze F24</h3><p class="q">«Quando devo pagare l'acconto?»</p></div>
+                <div class="feature-card"><div class="ico">📁</div><h3>Stato di una pratica</h3><p class="q">«A che punto è la mia dichiarazione?»</p></div>
+                <div class="feature-card"><div class="ico">🧾</div><h3>Documenti da mandare</h3><p class="q">«Cosa devo portarvi per il bilancio?»</p></div>
+                <div class="feature-card"><div class="ico">🤝</div><h3>Appuntamenti</h3><p class="q">«Posso fissare un incontro con la dottoressa?»</p></div>
+                <div class="feature-card"><div class="ico">💶</div><h3>Richieste di preventivo</h3><p class="q">«Quanto costa aprire una partita IVA?»</p></div>
+                <div class="feature-card"><div class="ico">🎁</div><h3>Bonus e agevolazioni</h3><p class="q">«C'è qualche incentivo per la mia attività?»</p></div>
+            </div>
+            <div class="plus">
+                <span class="badge">PLUS</span>
+                <div><strong>Servizio bandi per codice ATECO.</strong> Lo studio può segnalare ai clienti i bandi e le agevolazioni adatti al loro settore: un motivo in più per richiamarli.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. PREZZO -->
+    <section id="prezzo">
+        <div class="container">
+            <span class="eyebrow">Prezzo</span>
+            <h2 class="title">A crediti. Senza abbonamento, senza vincoli.</h2>
+            <p class="subtitle" id="priceLead">Paghi solo le chiamate gestite: da pochi euro a chiamata, in base alla complessità.</p>
+            <div class="cards">
+                <div class="card"><h3>Prova</h3><div class="big">Gratis</div><p class="desc">10 chiamate di prova per vedere l'assistente all'opera con i tuoi clienti.</p></div>
+                <div class="card"><h3>Pacchetto Start</h3><div class="big" data-pack="0">—</div><p class="desc">Per studi che vogliono iniziare con calma.</p></div>
+                <div class="card featured"><span class="tag">SCONTO CHE CRESCE</span><h3>Pacchetto Studio</h3><div class="big" data-pack="1">—</div><p class="desc">Più crediti acquisti, meno paghi per chiamata.</p></div>
+                <div class="card"><h3>Pacchetto Plus</h3><div class="big" data-pack="2">—</div><p class="desc">Per studi con volumi alti di chiamate.</p></div>
+            </div>
+            <div class="price-points">
+                <span>Nessun abbonamento</span>
+                <span>Nessun vincolo</span>
+                <span>Tetto di spesa che decidi tu</span>
+                <span>10 chiamate di prova gratis</span>
+            </div>
+            <div class="example">
+                <div class="line" id="exampleLine">100 chiamate al mese costano una frazione di una segretaria</div>
+                <p>…e sono tutte ore di centralino risparmiate, anche fuori orario.</p>
+            </div>
+            <div class="hero-buttons" style="margin-top:2.5rem;">
+                <a href="#" data-demo class="btn btn-blue">📞 Chiama il numero demo</a>
+                <a href="#" data-booking class="btn btn-outline">Prenota una call di 15 minuti</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PROVA SOCIALE (visibile solo se compilata in CONFIG) -->
+    <section class="proof hidden" id="proof">
+        <div class="container narrow">
+            <span class="eyebrow">Studi che lo usano</span>
+            <h2 class="title">Dicono di noi</h2>
+            <div id="proofContent"></div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section id="faq" style="background:#faf7f2;">
+        <div class="container narrow">
+            <span class="eyebrow">Domande frequenti</span>
+            <h2 class="title">Prima di provarlo</h2>
+            <p class="subtitle">Le domande che ci fanno più spesso i colleghi.</p>
+            <details><summary>I clienti capiscono che parlano con un'IA?</summary><p>Sì. L'assistente si presenta fin dall'inizio come assistente virtuale dello studio. Nessuno viene ingannato, e questo costruisce fiducia.</p></details>
+            <details><summary>Devo cambiare numero o centralino?</summary><p>No. Continui a usare il numero dello studio.</p></details>
+            <details><summary>Si integra con il mio gestionale?</summary><p>Oggi no. L'assistente lavora sulle informazioni che gli fornisci tu e non legge i dati del gestionale. Se in futuro cambierà, lo comunicheremo chiaramente.</p></details>
+            <details><summary>Quanto tempo serve per attivarlo?</summary><p id="activationTime">Te lo diciamo durante la call di 15 minuti, in base alla configurazione del tuo studio.</p></details>
+            <details><summary>Cosa succede se l'assistente non capisce la domanda?</summary><p>Non inventa una risposta. La richiesta ti arriva segnalata come da gestire e sei tu a decidere come rispondere.</p></details>
+            <details><summary>Posso disattivarlo quando voglio?</summary><p>Sì. Non c'è abbonamento né vincolo: smetti di usarlo quando vuoi e i crediti non utilizzati restano tuoi secondo le condizioni del pacchetto.</p></details>
+        </div>
+    </section>
+
+    <!-- 9. REFERRAL -->
+    <section class="referral">
+        <div class="container">
+            <div class="ref-box">
+                <div>
+                    <h3>🎁 Porta un collega</h3>
+                    <p>Porta un collega: ricevi il <strong>10% dei suoi crediti per 12 mesi</strong>.</p>
+                </div>
+                <a href="#" data-booking class="btn btn-blue">Scopri come</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. AMBASCIATORI -->
+    <section class="amb" id="ambasciatori">
+        <div class="container">
+            <div class="amb-wrap">
+                <div>
+                    <span class="eyebrow" style="text-align:left; color:#ea580c;">Diventa Ambasciatore</span>
+                    <h2>Porti SV360 agli studi della tua rete e guadagni il <span class="big20">20%</span> dei crediti per 12 mesi.</h2>
+                    <p>Pensato per chi ha già la fiducia degli studi di commercialisti e vuole offrire loro uno strumento in più.</p>
+                    <ul>
+                        <li>Rivenditori di software gestionali</li>
+                        <li>Associazioni di categoria e di studi</li>
+                        <li>Admin di community e gruppi di professionisti</li>
+                    </ul>
+                    <a href="#" id="ambVideo" class="btn btn-ghost">▶ Guarda il video ambasciatori</a>
+                </div>
+                <form id="ambForm">
+                    <div><label for="a_nome">Nome e cognome *</label><input id="a_nome" name="nome" required></div>
+                    <div><label for="a_org">Azienda, associazione o community *</label><input id="a_org" name="org" required></div>
+                    <div><label for="a_email">Email *</label><input type="email" id="a_email" name="email" required></div>
+                    <div><label for="a_tel">Telefono</label><input type="tel" id="a_tel" name="tel"></div>
+                    <div><label for="a_rete">Quanti studi raggiungi?</label>
+                        <select id="a_rete" name="rete"><option value="">Seleziona</option><option>Meno di 20</option><option>20-100</option><option>100-500</option><option>Oltre 500</option></select></div>
+                    <div><label for="a_note">Note</label><textarea id="a_note" name="note" rows="2"></textarea></div>
+                    <div class="consent"><input type="checkbox" id="a_priv" required><label for="a_priv">Acconsento al trattamento dei dati per essere ricontattato. *</label></div>
+                    <button type="submit" class="btn btn-orange">Voglio diventare Ambasciatore</button>
+                    <div class="form-msg" id="ambMsg"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. CHIUSURA -->
+    <section class="closing" id="call">
+        <div class="container">
+            <h2>Prova l'assistente prima di decidere</h2>
+            <p>Chiama il numero demo e senti come risponde, oppure prenota 15 minuti con noi.</p>
+            <div class="hero-buttons">
+                <a href="#" data-demo class="btn btn-white">📞 Chiama il numero demo</a>
+                <a href="#" data-booking class="btn btn-ghost">Prenota una call di 15 minuti</a>
+            </div>
+            <div class="contacts">
+                <span>✉️ <a href="#" id="contactEmail"></a></span>
+                <span>☎️ <a href="#" id="contactPhone"></a></span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 SV360. Tutti i diritti riservati. | <a href="#privacy-note">Privacy</a></p>
+        </div>
+    </footer>
+
+    <script>
+    // =====================================================================
+    // CONFIGURAZIONE - compila questi valori prima di pubblicare.
+    // Ciò che resta vuoto (null / '' / []) viene gestito in modo sicuro:
+    // i pulsanti puntano alla sezione contatti e le sezioni opzionali
+    // restano nascoste o con testo generico. Nulla viene inventato.
+    // =====================================================================
+    const CONFIG = {
+        DEMO_PHONE: '',            // numero demo, es. '+390212345678'
+        BOOKING_URL: '',           // link Calendly o simile
+        CONTACT_EMAIL: 'info@sv360.it',
+        CONTACT_PHONE: '',         // telefono dello studio/azienda
+        VIDEO_URL: '',             // video di presentazione: file .mp4 oppure URL embed YouTube (https://www.youtube.com/embed/ID) o Vimeo
+        // Un estratto del video per ciascuno dei 4 passaggi, in secondi dall'inizio.
+        // Cliccando "Guarda questo passaggio" il video parte da start e si ferma a end (solo .mp4 e YouTube).
+        CLIPS: [
+            { start: 0, end: 0 },   // 1. il cliente chiama
+            { start: 0, end: 0 },   // 2. l'assistente risponde e prepara la bozza
+            { start: 0, end: 0 },   // 3. lo studio approva
+            { start: 0, end: 0 }    // 4. il cliente viene richiamato
+        ],
+        AMBASSADOR_VIDEO_URL: '',  // link al video ambasciatori
+        DATA_LOCATION: '',         // es. 'Dati conservati su server in UE presso [provider].'
+        ACTIVATION_TIME: '',       // es. 'In genere entro 24 ore dalla call.'
+
+        // Prezzi: lascia null per non pubblicare. Se valorizzati compaiono nelle card.
+        PRICE_PER_CALL: null,      // es. 3.5 (euro, indicativo)
+        PACKS: [                   // { credits: 50, price: 150 } ...  (3 pacchetti)
+            // { credits: 50,  price: 0 },
+            // { credits: 150, price: 0 },
+            // { credits: 400, price: 0 }
+        ],
+        EXAMPLE_CALLS: 100,        // per la frase "100 chiamate al mese = X €"
+
+        // Prova sociale: SOLO dati reali. Vuoto = sezione nascosta.
+        TESTIMONIALS: [],          // { text: '...', author: 'Studio Rossi, Bologna' }
+        STATS: []                  // { number: '120', label: 'chiamate gestite in prova' }
+    };
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const eur = n => new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 }).format(n);
+
+    // Pulsanti demo / call
+    $$('[data-demo]').forEach(a => {
+        if (CONFIG.DEMO_PHONE) a.href = 'tel:' + CONFIG.DEMO_PHONE.replace(/\s/g, '');
+        else a.href = '#call';
+    });
+    $$('[data-booking]').forEach(a => {
+        if (CONFIG.BOOKING_URL) { a.href = CONFIG.BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; }
+        else a.href = '#call';
+    });
+
+    // Contatti
+    const em = $('#contactEmail'); em.textContent = CONFIG.CONTACT_EMAIL; em.href = 'mailto:' + CONFIG.CONTACT_EMAIL;
+    const ph = $('#contactPhone');
+    if (CONFIG.CONTACT_PHONE) { ph.textContent = CONFIG.CONTACT_PHONE; ph.href = 'tel:' + CONFIG.CONTACT_PHONE.replace(/\s/g, ''); }
+    else ph.parentElement.classList.add('hidden');
+
+    // Video + estratti per passaggio
+    const isMp4 = /\.mp4($|\?)/i.test(CONFIG.VIDEO_URL);
+    const isYT = /youtube\.com\/embed|youtu\.be/i.test(CONFIG.VIDEO_URL);
+    function mountVideo(start, end, autoplay) {
+        const box = $('#videoBox');
+        const hasClip = end > start;
+        if (isMp4) {
+            const frag = hasClip ? '#t=' + start + ',' + end : (start ? '#t=' + start : '');
+            box.innerHTML = '<video controls playsinline ' + (autoplay ? 'autoplay muted ' : '') + 'src="' + CONFIG.VIDEO_URL + frag + '"></video>';
+        } else {
+            const sep = CONFIG.VIDEO_URL.includes('?') ? '&' : '?';
+            let q = '';
+            if (isYT) q = sep + 'rel=0' + (hasClip ? '&start=' + start + '&end=' + end : '') + (autoplay ? '&autoplay=1&mute=1' : '');
+            box.innerHTML = '<iframe src="' + CONFIG.VIDEO_URL + q + '" allow="autoplay; fullscreen" allowfullscreen title="Video di presentazione"></iframe>';
+        }
+    }
+    if (CONFIG.VIDEO_URL) {
+        mountVideo(0, 0, false);
+        $$('.clip').forEach(btn => btn.addEventListener('click', () => {
+            const c = CONFIG.CLIPS[+btn.dataset.clip] || { start: 0, end: 0 };
+            mountVideo(c.start, c.end, true);
+            $$('.steps li').forEach(li => li.classList.remove('active'));
+            btn.closest('li').classList.add('active');
+            $('#videoBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }));
+    } else {
+        $$('.clip').forEach(b => b.classList.add('hidden'));
+    }
+    const av = $('#ambVideo');
+    if (CONFIG.AMBASSADOR_VIDEO_URL) { av.href = CONFIG.AMBASSADOR_VIDEO_URL; av.target = '_blank'; av.rel = 'noopener'; }
+    else av.classList.add('hidden');
+
+    // Testi opzionali
+    if (CONFIG.DATA_LOCATION) $('#dataLocation').textContent = CONFIG.DATA_LOCATION;
+    if (CONFIG.ACTIVATION_TIME) $('#activationTime').textContent = CONFIG.ACTIVATION_TIME;
+
+    // Prezzi
+    if (CONFIG.PRICE_PER_CALL) {
+        $('#priceLead').textContent = 'Paghi solo le chiamate gestite: circa ' + eur(CONFIG.PRICE_PER_CALL) + ' a chiamata, in base alla complessità.';
+        const total = CONFIG.EXAMPLE_CALLS * CONFIG.PRICE_PER_CALL;
+        $('#exampleLine').textContent = CONFIG.EXAMPLE_CALLS + ' chiamate al mese = circa ' + eur(total);
+    }
+    CONFIG.PACKS.forEach((p, i) => {
+        const el = document.querySelector('[data-pack="' + i + '"]');
+        if (el) el.innerHTML = eur(p.price) + '<small> / ' + p.credits + ' crediti</small>';
+    });
+    if (!CONFIG.PACKS.length) {
+        $$('[data-pack]').forEach(el => el.innerHTML = '<small>Chiedi in call</small>');
+    }
+
+    // Prova sociale
+    if (CONFIG.TESTIMONIALS.length || CONFIG.STATS.length) {
+        $('#proof').classList.remove('hidden');
+        let html = '';
+        CONFIG.TESTIMONIALS.forEach(t => {
+            const q = document.createElement('div'); q.className = 'quote';
+            const b = document.createElement('blockquote'); b.textContent = '«' + t.text + '»';
+            const c = document.createElement('cite'); c.textContent = t.author;
+            q.append(b, c); $('#proofContent').append(q);
+        });
+        if (CONFIG.STATS.length) {
+            const g = document.createElement('div'); g.className = 'proof-nums';
+            CONFIG.STATS.forEach(s => {
+                const d = document.createElement('div'); d.className = 'stat';
+                const n = document.createElement('div'); n.className = 'stat-number'; n.textContent = s.number;
+                const l = document.createElement('div'); l.className = 'stat-label'; l.textContent = s.label;
+                d.append(n, l); g.append(d);
+            });
+            $('#proofContent').append(g);
+        }
+    }
+
+    // Form ambasciatori -> mailto (da sostituire con endpoint API quando disponibile)
+    $('#ambForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const f = new FormData(this);
+        const body = [
+            'Candidatura Ambasciatore SV360', '',
+            'Nome: ' + f.get('nome'),
+            'Azienda/Associazione/Community: ' + f.get('org'),
+            'Email: ' + f.get('email'),
+            'Telefono: ' + (f.get('tel') || '-'),
+            'Studi raggiunti: ' + (f.get('rete') || '-'),
+            'Note: ' + (f.get('note') || '-')
+        ].join('\n');
+        window.location.href = 'mailto:' + CONFIG.CONTACT_EMAIL +
+            '?subject=' + encodeURIComponent('Candidatura Ambasciatore - ' + f.get('org')) +
+            '&body=' + encodeURIComponent(body);
+        const m = $('#ambMsg');
+        m.textContent = 'Si è aperto il tuo programma di posta: invia il messaggio per completare la richiesta.';
+        m.style.display = 'block';
+    });
+    </script>
+</body>
+</html>
