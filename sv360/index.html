@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Studio Virtuale 360 - Il centralino intelligente per studi di commercialisti</title>
     <meta name="description" content="Studio Virtuale 360: i tuoi clienti chiamano, l'assistente IA risponde, tu approvi. Nessuna chiamata persa, nessuna risposta senza il tuo ok. 10 chiamate di prova gratis.">
+    <link rel="stylesheet" href="fonts.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -175,12 +176,133 @@
             section { padding: 3.5rem 0; }
             .plus { flex-direction: column; text-align: center; }
         }
+
+        /* ============ TEMA SCURO (palette Studio Virtuale 360) ============ */
+        :root {
+            --base:#0B0D12; --surface:#14171F; --raised:#1A1E28;
+            --border:rgba(255,255,255,.08); --border-bright:rgba(255,255,255,.14);
+            --c1:#F5F7FF; --c2:#B9C6FF; --c3:#D9C9FF;
+            --grad:linear-gradient(135deg,#F5F7FF 0%,#B9C6FF 55%,#D9C9FF 100%);
+            --text:#E6E9F2; --muted:#9AA3B8;
+            --green:#4ADE80; --red:#F87171; --gold:#c9a15a;
+            --font-ui:'JetBrains Mono','Courier New',monospace;
+            --font-body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+        }
+        body { background:var(--base); color:var(--text); font-family:var(--font-body); }
+        h1, h2, h3, .amb h2 { font-family:var(--font-body); letter-spacing:-.02em; color:var(--c1); }
+        h3 { color:var(--c1); }
+        .eyebrow, .tag, .badge, .clip, .btn, nav a, .contacts, .stat-number, .big, .privacy-line, .plus .badge { font-family:var(--font-ui); }
+        .eyebrow { color:var(--c2) !important; font-size:.75rem; }
+        p.subtitle, .desc, .pain p, .steps span, .control-card p, .feature-card .q, .reassure, .price-points span, details p, .quote cite, .stat-label, .privacy-line, .ref-box p, .for { color:var(--muted); }
+        .feature-card .q { font-style:normal; }
+
+        header { background:rgba(11,13,18,.88); backdrop-filter:blur(10px); box-shadow:none; border-bottom:1px solid var(--border); }
+        .logo { color:var(--c1); gap:10px; font-size:1.05rem; font-weight:600; letter-spacing:-.01em; }
+        .logo svg { width:32px; height:32px; flex-shrink:0; opacity:.92; }
+        .logo .n360 { font-family:var(--font-ui); color:var(--c2); }
+        nav a { color:var(--muted); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; }
+        nav a:hover { color:var(--c1); opacity:1; }
+
+        .btn { font-size:.8rem; letter-spacing:.07em; text-transform:uppercase; font-weight:600; border-radius:6px; padding:.95rem 1.7rem; }
+        .btn-blue, .btn-orange, .btn-white { background:var(--grad); color:#0B0D12; box-shadow:0 4px 24px rgba(185,198,255,.25); }
+        .btn-blue:hover, .btn-orange:hover, .btn-white:hover { background:var(--grad); box-shadow:0 8px 32px rgba(185,198,255,.4); }
+        .btn-outline, .btn-ghost { background:transparent; color:var(--c1); border:1px solid var(--border-bright); }
+        .btn-outline:hover, .btn-ghost:hover { border-color:var(--c2); background:rgba(185,198,255,.08); box-shadow:none; }
+
+        .hero { background:radial-gradient(ellipse at 50% 0%, rgba(185,198,255,.14) 0%, rgba(11,13,18,0) 60%), var(--base); }
+        .hero h1 span { background:var(--grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+        .hero p.lead { color:var(--muted); }
+        .reassure strong { background:rgba(74,222,128,.12); color:var(--green); }
+
+        section { background:var(--base); }
+        .how, .handles, #faq, .referral { background:var(--surface) !important; }
+        .pain, .control-card, .feature-card, .card, .quote, details { background:var(--raised); border-color:var(--border); box-shadow:none; }
+        .pain { border:1px solid var(--border); border-left:3px solid var(--red); }
+        .pain-close { color:var(--c2); }
+        .control-card { border:1px solid var(--border); }
+        .control-card:hover, .card:hover { border-color:var(--c2); box-shadow:0 12px 32px rgba(185,198,255,.10); }
+        .control-card.main { background:rgba(185,198,255,.08); border-color:var(--c2); }
+        .feature-card { border:1px solid var(--border); border-left:3px solid var(--c2); }
+        .card { border:1px solid var(--border); }
+        .card.featured { border-color:var(--c2); box-shadow:0 12px 32px rgba(185,198,255,.14); }
+        .card .tag { background:var(--grad); color:#0B0D12; }
+        .card .big, .stat-number { color:var(--c2); }
+        .big small { color:var(--muted); }
+        .steps li:before { background:var(--grad); color:#0B0D12; font-family:var(--font-ui); }
+        .clip { color:var(--c2); }
+        .steps li.active strong { color:var(--c2); }
+        .video { background:var(--raised); border:1px solid var(--border-bright); color:var(--c1); }
+        .plus { background:rgba(201,161,90,.12); border:1px solid rgba(201,161,90,.35); }
+        .plus .badge { background:var(--gold); color:#0B0D12; }
+        .example { background:var(--raised); border:1px solid var(--border-bright); }
+        .example .line { color:var(--c1); }
+        summary { color:var(--c1); } summary:after { color:var(--c2); }
+        .price-points span:before, .pain-close { color:var(--green); }
+        .pain-close { color:var(--c2); }
+        .referral .ref-box h3 { color:var(--c1); }
+
+        .amb { background:#07080c; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+        .amb .big20 { background:var(--grad); color:#0B0D12; }
+        .amb li:before { color:var(--c2); }
+        .amb form, form { background:var(--surface); color:var(--text); border:1px solid var(--border-bright); }
+        input, select, textarea { background:var(--base); color:var(--text); border:1px solid var(--border-bright); border-radius:6px; }
+        input:focus, select:focus, textarea:focus { border-color:var(--c2); }
+        label { color:var(--c1); } .consent, .consent label { color:var(--muted); }
+        .form-msg { background:rgba(74,222,128,.12); color:var(--green); }
+
+        .closing { background:radial-gradient(ellipse at 50% 100%, rgba(217,201,255,.14) 0%, rgba(11,13,18,0) 65%), var(--surface); border-top:1px solid var(--border); }
+        .closing p, .contacts { color:var(--muted); opacity:1; }
+        .contacts a { color:var(--c1); }
+        footer { background:#07080c; border-top:1px solid var(--border); }
+        footer p { color:var(--muted); opacity:1; font-size:.85rem; }
+        footer a { color:var(--c2); }
+        .company { max-width:760px; margin:.5rem auto 0; line-height:1.6; }
+        .disclaimer-ia { color:var(--muted); font-size:.8rem; max-width:760px; margin:0 auto 1rem; }
     </style>
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="cristallo" viewBox="-2 -2 104 104">
+    <defs>
+      <linearGradient id="cristallo-base" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0"   stop-color="#F5F7FF"/>
+        <stop offset=".55" stop-color="#B9C6FF"/>
+        <stop offset="1"   stop-color="#D9C9FF"/>
+      </linearGradient>
+    </defs>
+
+    <!-- La base è il gradiente di sempre: la luminosità del marchio non si tocca. -->
+    <polygon points="50,0 93,25 93,75 50,100 7,75 7,25" fill="url(#cristallo-base)"/>
+
+    <!-- Dodici faccette che convergono al centro, come in un taglio brillante visto di
+         faccia. Sono velature bianche e scure sopra la base, non tinte piatte: il
+         cristallo resta chiaro e prende un verso di luce (da sopra a sinistra). -->
+    <g stroke="#FFFFFF" stroke-opacity=".16" stroke-width=".4" stroke-linejoin="round">
+      <polygon points="50,50 50,0 71.5,12.5"    fill="#FFFFFF" fill-opacity=".40"/>
+      <polygon points="50,50 71.5,12.5 93,25"   fill="#FFFFFF" fill-opacity=".10"/>
+      <polygon points="50,50 93,25 93,50"       fill="#0B0D12" fill-opacity=".10"/>
+      <polygon points="50,50 93,50 93,75"       fill="#0B0D12" fill-opacity=".19"/>
+      <polygon points="50,50 93,75 71.5,87.5"   fill="#0B0D12" fill-opacity=".09"/>
+      <polygon points="50,50 71.5,87.5 50,100"  fill="#FFFFFF" fill-opacity=".07"/>
+      <polygon points="50,50 50,100 28.5,87.5"  fill="#0B0D12" fill-opacity=".15"/>
+      <polygon points="50,50 28.5,87.5 7,75"    fill="#FFFFFF" fill-opacity=".13"/>
+      <polygon points="50,50 7,75 7,50"         fill="#0B0D12" fill-opacity=".07"/>
+      <polygon points="50,50 7,50 7,25"         fill="#FFFFFF" fill-opacity=".24"/>
+      <polygon points="50,50 7,25 28.5,12.5"    fill="#FFFFFF" fill-opacity=".32"/>
+      <polygon points="50,50 28.5,12.5 50,0"    fill="#FFFFFF" fill-opacity=".17"/>
+    </g>
+
+    <!-- La tavola: il piano in cima alla pietra, il punto in cui la luce si raccoglie. -->
+    <polygon points="50,33 63.6,41.5 63.6,58.5 50,67 36.4,58.5 36.4,41.5"
+             fill="#FFFFFF" fill-opacity=".36" stroke="#FFFFFF" stroke-opacity=".45" stroke-width=".6"/>
+
+    <!-- Il filo di luce sulla cintura, e il riflesso: l'unica cosa che si muove. -->
+    <polygon points="50,0 93,25 93,75 50,100 7,75 7,25" fill="none"
+             stroke="#FFFFFF" stroke-opacity=".38" stroke-width=".9" stroke-linejoin="round"/>
+    <polygon class="gem-spark" points="46,4 27,15 32,20 47,12" fill="#FFFFFF"/>
+  </symbol></svg>
     <header>
         <div class="container">
-            <a class="logo" href="/"><div class="logo-icon">SV</div>Studio Virtuale 360</a>
+            <a class="logo" href="/" aria-label="Studio Virtuale 360"><svg aria-hidden="true" focusable="false"><use href="#cristallo"/></svg><span>Studio Virtuale <span class="n360">360</span></span></a>
             <nav>
                 <a href="#come-funziona">Come funziona</a>
                 <a href="#controllo">Controllo</a>
@@ -235,7 +357,7 @@
                     <li><div><strong>Il cliente viene richiamato con la risposta</strong><span>E la riceve anche per iscritto, così resta agli atti.</span><button type="button" class="clip" data-clip="3">▶ Guarda questo passaggio</button></div></li>
                 </ol>
                 <div class="video" id="videoBox">
-                    <div class="ph"><span class="play">▶</span><strong>Video di presentazione</strong><br><small>Guarda come risponde l'assistente</small></div>
+                    <div class="ph"><span class="play">▶</span><strong>Video di presentazione</strong><br><small>Come funziona, passo per passo: 1 minuto e 10 secondi</small></div>
                 </div>
             </div>
         </div>
@@ -250,13 +372,13 @@
             <div class="control-grid">
                 <div class="control-card main">
                     <div class="ico">✅</div>
-                    <div><h3>Nessuna risposta parte senza l'approvazione dello studio</h3><p>L'assistente prepara soltanto una bozza. Fino al tuo ok, al cliente non arriva nulla.</p></div>
+                    <div><h3>Nessuna risposta parte senza l'approvazione dello studio</h3><p>L'assistente prepara soltanto una bozza. Fino al tuo ok, al cliente non arriva nulla. Solo per le domande che tornano sempre uguali puoi scegliere risposte pre-registrate e già approvate dallo studio.</p></div>
                 </div>
                 <div class="control-card"><div class="ico">📋</div><h3>Whitelist</h3><p>Rispondi solo ai numeri dei tuoi clienti. Gli altri non attivano nulla.</p></div>
                 <div class="control-card"><div class="ico">🎚️</div><h3>Tetto di chiamate</h3><p>Imposti un limite giornaliero o mensile per tenere i costi sotto controllo.</p></div>
                 <div class="control-card"><div class="ico">🗂️</div><h3>Storico completo</h3><p>Ogni chiamata e ogni risposta sono sempre consultabili.</p></div>
             </div>
-            <p class="privacy-line" id="privacy-note">🔒 Privacy e dati: trattamento conforme al GDPR. <span id="dataLocation"></span></p>
+            <p class="privacy-line" id="privacy-note">🔒 Privacy e dati: trattamento conforme al GDPR. <a href="https://www.studiovirtuale360.it/privacy.html" style="color:#B9C6FF">Informativa privacy</a>. <span id="dataLocation"></span></p>
         </div>
     </section>
 
@@ -325,9 +447,9 @@
             <span class="eyebrow">Domande frequenti</span>
             <h2 class="title">Prima di provarlo</h2>
             <p class="subtitle">Le domande che ci fanno più spesso i colleghi.</p>
-            <details><summary>I clienti capiscono che parlano con un'IA?</summary><p>Sì. L'assistente si presenta fin dall'inizio come assistente virtuale dello studio. Nessuno viene ingannato, e questo costruisce fiducia.</p></details>
-            <details><summary>Devo cambiare numero o centralino?</summary><p>No. Continui a usare il numero dello studio.</p></details>
-            <details><summary>Si integra con il mio gestionale?</summary><p>Oggi no. L'assistente lavora sulle informazioni che gli fornisci tu e non legge i dati del gestionale. Se in futuro cambierà, lo comunicheremo chiaramente.</p></details>
+            <details><summary>I clienti capiscono che parlano con un'IA?</summary><p>Sì. L'assistente risponde con il nome del tuo studio e si presenta fin dall'inizio come assistente virtuale. Nessuno viene ingannato, e questo costruisce fiducia.</p></details>
+            <details><summary>Devo cambiare numero o centralino?</summary><p>No. Il numero resta il vostro: basta una SIM dello studio, attiviamo l'inoltro delle chiamate e configuriamo tutto noi.</p></details>
+            <details><summary>Si integra con il mio gestionale?</summary><p>Oggi no: nessuna integrazione con il gestionale. L'assistente lavora sulle informazioni che gli fornisci tu e non legge i dati del gestionale.</p></details>
             <details><summary>Quanto tempo serve per attivarlo?</summary><p id="activationTime">Te lo diciamo durante la call di 15 minuti, in base alla configurazione del tuo studio.</p></details>
             <details><summary>Cosa succede se l'assistente non capisce la domanda?</summary><p>Non inventa una risposta. La richiesta ti arriva segnalata come da gestire e sei tu a decidere come rispondere.</p></details>
             <details><summary>Posso disattivarlo quando voglio?</summary><p>Sì. Non c'è abbonamento né vincolo: smetti di usarlo quando vuoi e i crediti non utilizzati restano tuoi secondo le condizioni del pacchetto.</p></details>
@@ -396,7 +518,9 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Studio Virtuale 360. Tutti i diritti riservati. | <a href="#privacy-note">Privacy</a></p>
+            <p class="disclaimer-ia">Intelligenza artificiale specializzata. Le decisioni restano al professionista: non sostituisce la consulenza di un professionista abilitato.</p>
+            <p class="company">Studio Virtuale 360 &mdash; V&amp;C S.r.l.s., Via F. Corridoni 35, 20017 Rho (MI) &mdash; P.IVA 08325270968<br>
+            <a href="https://www.studiovirtuale360.it/privacy.html">Informativa privacy</a> &middot; <a href="https://www.studiovirtuale360.it/">Sito principale</a></p>
         </div>
     </footer>
 
