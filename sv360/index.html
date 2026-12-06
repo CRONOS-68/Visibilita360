@@ -386,6 +386,7 @@
                         <li><strong>Voi decidete</strong>: approvate, modificate o rifiutate. Senza il vostro ok non parte nulla.</li>
                         <li><strong>Nessuna integrazione con il gestionale</strong>: lavora accanto ai vostri strumenti, senza toccarli.</li>
                     </ul>
+                    <button type="button" class="btn btn-outline" id="techClip" style="margin-top:1.25rem;">&#9654; Guarda il percorso della chiamata (38 secondi)</button>
                 </div>
                 <div class="tech-video hidden" id="techVideo"></div>
             </div>
@@ -567,6 +568,8 @@
         CONTACT_PHONE: '',         // telefono dello studio/azienda
         VIDEO_URL: 'video/come_funziona_risponde.mp4',
         // Video tecnico di 30-45 secondi ("sotto il cofano"). Vuoto = il riquadro video non compare.
+        // Tratto del video principale che mostra il percorso tecnico (secondi). Nessun secondo video necessario.
+        TECH_CLIP: { start: 12, end: 50 },
         TECH_VIDEO_URL: '',
         TECH_POSTER_URL: '',
         POSTER_URL: 'video/come_funziona_risponde_poster.jpg',             // video di presentazione: file .mp4 oppure URL embed YouTube (https://www.youtube.com/embed/ID) o Vimeo
@@ -616,7 +619,19 @@
     if (CONFIG.CONTACT_PHONE) { ph.textContent = CONFIG.CONTACT_PHONE; ph.href = 'tel:' + CONFIG.CONTACT_PHONE.replace(/\s/g, ''); }
     else ph.parentElement.classList.add('hidden');
 
-    // Video tecnico
+    // Percorso tecnico: riusa il video principale (tratto 12-50 s)
+    const tc = $('#techClip');
+    if (CONFIG.VIDEO_URL && CONFIG.TECH_CLIP) {
+        tc.addEventListener('click', () => {
+            mountVideo(CONFIG.TECH_CLIP.start, CONFIG.TECH_CLIP.end, true);
+            $$('.steps li').forEach(li => li.classList.remove('active'));
+            $('#videoBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    } else {
+        tc.classList.add('hidden');
+    }
+
+    // Video tecnico dedicato (opzionale)
     if (CONFIG.TECH_VIDEO_URL) {
         const tv = $('#techVideo');
         tv.classList.remove('hidden');
