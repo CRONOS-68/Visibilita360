@@ -177,6 +177,18 @@
             .plus { flex-direction: column; text-align: center; }
         }
 
+
+        .tech { margin-top:4rem; display:grid; grid-template-columns:1.1fr 1fr; gap:3rem; align-items:center; background:var(--raised); border:1px solid var(--border); border-radius:16px; padding:2.5rem; }
+        .tech h3 { font-size:1.5rem; margin:.25rem 0 1rem; }
+        .tech ul { list-style:none; }
+        .tech li { padding:.5rem 0; color:var(--muted); font-size:.95rem; border-bottom:1px solid var(--border); }
+        .tech li:last-child { border-bottom:none; }
+        .tech li strong { color:var(--c1); }
+        .tech-video { border-radius:12px; overflow:hidden; border:1px solid var(--border-bright); background:#0B0D12; }
+        .tech-video video, .tech-video iframe { width:100%; display:block; border:0; aspect-ratio:16/9; }
+        .tech:not(:has(.tech-video:not(.hidden))) { grid-template-columns:1fr; }
+        @media (max-width:768px) { .tech { grid-template-columns:1fr; padding:1.5rem; } }
+
         /* ============ TEMA SCURO (palette Studio Virtuale 360) ============ */
         :root {
             --base:#0B0D12; --surface:#14171F; --raised:#1A1E28;
@@ -361,6 +373,22 @@
                     <div class="ph"><span class="play">▶</span><strong>Video di presentazione</strong><br><small>Come funziona, passo per passo: 1 minuto e 10 secondi</small></div>
                 </div>
             </div>
+
+            <!-- Sotto il cofano: video tecnico di 30-45 secondi -->
+            <div class="tech" id="tech">
+                <div class="tech-text">
+                    <span class="eyebrow" style="text-align:left;">Sotto il cofano</span>
+                    <h3 id="techTitle">Come funziona tecnicamente</h3>
+                    <ul>
+                        <li><strong>Il numero resta il vostro.</strong> Basta una SIM dello studio: attiviamo l'inoltro delle chiamate e configuriamo tutto noi.</li>
+                        <li><strong>Risponde con il nome dello studio</strong> e si presenta come assistente virtuale.</li>
+                        <li><strong>Vi arriva una scheda</strong> con la richiesta riassunta e la bozza di risposta.</li>
+                        <li><strong>Voi decidete</strong>: approvate, modificate o rifiutate. Senza il vostro ok non parte nulla.</li>
+                        <li><strong>Nessuna integrazione con il gestionale</strong>: lavora accanto ai vostri strumenti, senza toccarli.</li>
+                    </ul>
+                </div>
+                <div class="tech-video hidden" id="techVideo"></div>
+            </div>
         </div>
     </section>
 
@@ -538,6 +566,9 @@
         CONTACT_EMAIL: 'info@studiovirtuale360.it',
         CONTACT_PHONE: '',         // telefono dello studio/azienda
         VIDEO_URL: 'video/come_funziona_risponde.mp4',
+        // Video tecnico di 30-45 secondi ("sotto il cofano"). Vuoto = il riquadro video non compare.
+        TECH_VIDEO_URL: '',
+        TECH_POSTER_URL: '',
         POSTER_URL: 'video/come_funziona_risponde_poster.jpg',             // video di presentazione: file .mp4 oppure URL embed YouTube (https://www.youtube.com/embed/ID) o Vimeo
         // Un estratto del video per ciascuno dei 4 passaggi, in secondi dall'inizio.
         // Cliccando "Guarda questo passaggio" il video parte da start e si ferma a end (solo .mp4 e YouTube).
@@ -584,6 +615,18 @@
     const ph = $('#contactPhone');
     if (CONFIG.CONTACT_PHONE) { ph.textContent = CONFIG.CONTACT_PHONE; ph.href = 'tel:' + CONFIG.CONTACT_PHONE.replace(/\s/g, ''); }
     else ph.parentElement.classList.add('hidden');
+
+    // Video tecnico
+    if (CONFIG.TECH_VIDEO_URL) {
+        const tv = $('#techVideo');
+        tv.classList.remove('hidden');
+        $('#techTitle').textContent = 'Come funziona tecnicamente, in 40 secondi';
+        if (/\.mp4($|\?)/i.test(CONFIG.TECH_VIDEO_URL)) {
+            tv.innerHTML = '<video controls playsinline preload="metadata"' + (CONFIG.TECH_POSTER_URL ? ' poster="' + CONFIG.TECH_POSTER_URL + '"' : '') + ' src="' + CONFIG.TECH_VIDEO_URL + '"></video>';
+        } else {
+            tv.innerHTML = '<iframe src="' + CONFIG.TECH_VIDEO_URL + '" allow="fullscreen" allowfullscreen title="Come funziona tecnicamente"></iframe>';
+        }
+    }
 
     // Video + estratti per passaggio
     const isMp4 = /\.mp4($|\?)/i.test(CONFIG.VIDEO_URL);
