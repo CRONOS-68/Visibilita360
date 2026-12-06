@@ -231,7 +231,8 @@
         .steps li:before { background:var(--grad); color:#0B0D12; font-family:var(--font-ui); }
         .clip { color:var(--c2); }
         .steps li.active strong { color:var(--c2); }
-        .video { background:var(--raised); border:1px solid var(--border-bright); color:var(--c1); }
+        .video { background:var(--raised); border:1px solid var(--border-bright); color:var(--c1); aspect-ratio:9/16; width:min(100%,330px); max-height:590px; margin:0 auto; border-radius:16px; }
+        .video video { object-fit:contain; background:#0B0D12; }
         .plus { background:rgba(201,161,90,.12); border:1px solid rgba(201,161,90,.35); }
         .plus .badge { background:var(--gold); color:#0B0D12; }
         .example { background:var(--raised); border:1px solid var(--border-bright); }
@@ -536,14 +537,15 @@
         BOOKING_URL: '',           // link Calendly o simile
         CONTACT_EMAIL: 'info@studiovirtuale360.it',
         CONTACT_PHONE: '',         // telefono dello studio/azienda
-        VIDEO_URL: '',             // video di presentazione: file .mp4 oppure URL embed YouTube (https://www.youtube.com/embed/ID) o Vimeo
+        VIDEO_URL: 'video/come_funziona_risponde.mp4',
+        POSTER_URL: 'video/come_funziona_risponde_poster.jpg',             // video di presentazione: file .mp4 oppure URL embed YouTube (https://www.youtube.com/embed/ID) o Vimeo
         // Un estratto del video per ciascuno dei 4 passaggi, in secondi dall'inizio.
         // Cliccando "Guarda questo passaggio" il video parte da start e si ferma a end (solo .mp4 e YouTube).
         CLIPS: [
-            { start: 0, end: 0 },   // 1. il cliente chiama
-            { start: 0, end: 0 },   // 2. l'assistente risponde e prepara la bozza
-            { start: 0, end: 0 },   // 3. lo studio approva
-            { start: 0, end: 0 }    // 4. il cliente viene richiamato
+            { start: 7,  end: 14 },   // 1. il cliente chiama
+            { start: 14, end: 35 },   // 2. l'assistente risponde e prepara la bozza
+            { start: 35, end: 47 },   // 3. lo studio approva
+            { start: 47, end: 59 }    // 4. il cliente viene richiamato
         ],
         AMBASSADOR_VIDEO_URL: '',  // link al video ambasciatori
         DATA_LOCATION: '',         // es. 'Dati conservati su server in UE presso [provider].'
@@ -591,7 +593,7 @@
         const hasClip = end > start;
         if (isMp4) {
             const frag = hasClip ? '#t=' + start + ',' + end : (start ? '#t=' + start : '');
-            box.innerHTML = '<video controls playsinline ' + (autoplay ? 'autoplay muted ' : '') + 'src="' + CONFIG.VIDEO_URL + frag + '"></video>';
+            box.innerHTML = '<video controls playsinline preload="metadata" ' + (autoplay ? 'autoplay muted ' : '') + (!autoplay && CONFIG.POSTER_URL ? 'poster="' + CONFIG.POSTER_URL + '" ' : '') + 'src="' + CONFIG.VIDEO_URL + frag + '"></video>';
         } else {
             const sep = CONFIG.VIDEO_URL.includes('?') ? '&' : '?';
             let q = '';
