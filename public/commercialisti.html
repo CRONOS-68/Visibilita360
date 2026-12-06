@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programma Partner per Commercialisti - Visibilita360</title>
+    <meta name="description" content="Offri ai tuoi clienti un'analisi di posizionamento di mercato con AI e crea una nuova fonte di ricavo ricorrente per il tuo studio. Programma partner Visibilita360 per commercialisti.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .narrow { max-width: 820px; }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: white;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 0.7rem;
+            color: #2563eb;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: opacity 0.3s;
+            font-size: 0.95rem;
+        }
+        nav a:hover { opacity: 0.8; }
+
+        .btn {
+            padding: 0.85rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        .btn-blue { background: #2563eb; color: white; }
+        .btn-blue:hover { background: #1e40af; transform: translateY(-2px); box-shadow: 0 8px 16px rgba(37,99,235,0.3); }
+        .btn-white { background: white; color: #2563eb; }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.2); }
+        .btn-orange { background: #f59e0b; color: white; }
+        .btn-orange:hover { background: #d97706; transform: translateY(-2px); }
+
+        section { padding: 5rem 0; }
+        h2.title { font-size: 2.25rem; text-align: center; margin-bottom: 1rem; color: #1f2937; line-height: 1.2; }
+        p.subtitle { text-align: center; color: #6b7280; font-size: 1.1rem; max-width: 680px; margin: 0 auto 3.5rem; }
+        .eyebrow {
+            display: block; text-align: center; color: #2563eb; font-weight: 700;
+            font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+            padding: 5.5rem 0 4.5rem;
+            text-align: center;
+        }
+        .hero h1 { font-size: 3.25rem; line-height: 1.15; margin-bottom: 1.25rem; font-weight: 800; }
+        .hero h1 span { color: #2563eb; }
+        .hero p.lead { font-size: 1.25rem; color: #6b7280; max-width: 700px; margin: 0 auto 2rem; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+        .badges { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; color: #6b7280; font-size: 0.95rem; }
+        .badges span:before { content: "✓ "; color: #10b981; font-weight: bold; }
+
+        /* Problem / opportunity */
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .panel { padding: 2rem; border-radius: 12px; }
+        .panel.before { background: #f9fafb; border: 2px solid #e5e7eb; }
+        .panel.after { background: #eff6ff; border: 2px solid #2563eb; }
+        .panel h3 { margin-bottom: 1rem; }
+        .panel ul { list-style: none; }
+        .panel li { padding: 0.5rem 0; color: #4b5563; }
+        .panel.before li:before { content: "✕ "; color: #ef4444; font-weight: bold; }
+        .panel.after li:before { content: "✓ "; color: #10b981; font-weight: bold; }
+
+        /* Steps */
+        .steps { background: white; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; counter-reset: step; }
+        .step { text-align: center; padding: 1.5rem; position: relative; }
+        .step:before {
+            counter-increment: step; content: counter(step);
+            display: flex; align-items: center; justify-content: center;
+            width: 56px; height: 56px; margin: 0 auto 1rem;
+            background: #2563eb; color: white; border-radius: 50%;
+            font-size: 1.5rem; font-weight: bold;
+        }
+        .step h3 { margin-bottom: 0.5rem; }
+        .step p { color: #6b7280; font-size: 0.95rem; }
+
+        /* Models */
+        .models { background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%); }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card {
+            background: white; padding: 2rem; border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 2px solid #e5e7eb;
+            transition: all 0.3s; position: relative;
+        }
+        .card:hover { border-color: #2563eb; transform: translateY(-8px); box-shadow: 0 12px 24px rgba(37,99,235,0.15); }
+        .card.featured { border-color: #2563eb; box-shadow: 0 12px 24px rgba(37,99,235,0.2); }
+        .tag {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: #2563eb; color: white; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+        .card h3 { margin-bottom: 0.25rem; }
+        .card .for { color: #6b7280; font-size: 0.9rem; margin-bottom: 1rem; }
+        .big { font-size: 2.25rem; font-weight: bold; color: #2563eb; margin: 0.5rem 0; }
+        .big small { font-size: 1rem; color: #6b7280; font-weight: normal; }
+        .card ul { list-style: none; margin: 1.25rem 0 0; }
+        .card li { padding: 0.6rem 0; color: #6b7280; border-bottom: 1px solid #e5e7eb; font-size: 0.95rem; }
+        .card li:before { content: "✓ "; color: #10b981; font-weight: bold; margin-right: 0.4rem; }
+        .note { text-align: center; color: #6b7280; font-size: 0.9rem; margin-top: 2rem; }
+
+        /* Calculator */
+        .calc { background: white; }
+        .calc-box {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white; border-radius: 16px; padding: 2.5rem;
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center;
+        }
+        .calc-box label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+        .calc-box .row { margin-bottom: 1.5rem; }
+        .calc-box input[type=range] { width: 100%; accent-color: #f59e0b; }
+        .calc-box .val { font-size: 1.5rem; font-weight: bold; }
+        .calc-box select {
+            width: 100%; padding: 0.7rem; border-radius: 8px; border: none; font-size: 1rem; font-family: inherit;
+        }
+        .result { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 1.75rem; text-align: center; }
+        .result .lbl { opacity: 0.85; font-size: 0.95rem; }
+        .result .num { font-size: 3rem; font-weight: 800; line-height: 1.1; margin: 0.25rem 0 1rem; }
+        .result .num.sm { font-size: 1.75rem; margin-bottom: 0; }
+        .result hr { border: none; border-top: 1px solid rgba(255,255,255,0.25); margin: 1rem 0; }
+        .disclaimer { font-size: 0.8rem; opacity: 0.75; margin-top: 1rem; }
+
+        /* Use cases */
+        .usecases { background: #f9fafb; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .feature-card {
+            background: white; padding: 2rem; border-radius: 12px; border-left: 4px solid #2563eb;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+        .feature-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .feature-card h3 { margin-bottom: 0.5rem; }
+        .feature-card p { color: #6b7280; font-size: 0.95rem; }
+        .feature-card .trigger { display: block; margin-top: 0.75rem; font-size: 0.85rem; color: #2563eb; font-weight: 600; }
+
+        /* Kit */
+        .kit { background: white; }
+        .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+        .kit-item { padding: 1.5rem; border: 2px solid #e5e7eb; border-radius: 12px; }
+        .kit-item strong { display: block; margin-bottom: 0.4rem; }
+        .kit-item span { color: #6b7280; font-size: 0.92rem; }
+
+        /* FAQ */
+        .faq { background: #f9fafb; }
+        details {
+            background: white; border: 1px solid #e5e7eb; border-radius: 10px;
+            padding: 1.1rem 1.5rem; margin-bottom: 1rem;
+        }
+        summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+        summary::-webkit-details-marker { display: none; }
+        summary:after { content: "+"; color: #2563eb; font-size: 1.4rem; line-height: 1; }
+        details[open] summary:after { content: "−"; }
+        details p { margin-top: 0.75rem; color: #6b7280; }
+
+        /* Form */
+        .apply {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+        }
+        .apply h2 { text-align: center; font-size: 2.25rem; margin-bottom: 0.75rem; }
+        .apply p.sub { text-align: center; opacity: 0.9; margin-bottom: 2.5rem; }
+        form {
+            background: white; color: #1f2937; padding: 2rem; border-radius: 16px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+        }
+        form .full { grid-column: 1 / -1; }
+        form label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+        form input, form select, form textarea {
+            width: 100%; padding: 0.75rem; border: 2px solid #e5e7eb; border-radius: 8px;
+            font-size: 1rem; font-family: inherit;
+        }
+        form input:focus, form select:focus, form textarea:focus { outline: none; border-color: #2563eb; }
+        .consent { font-size: 0.85rem; color: #6b7280; display: flex; gap: 0.6rem; align-items: flex-start; }
+        .consent input { width: auto; margin-top: 0.3rem; }
+        .form-msg { display: none; padding: 1rem; border-radius: 8px; background: #ecfdf5; color: #065f46; text-align: center; }
+
+        footer { background: #1f2937; color: white; padding: 2rem 0; text-align: center; }
+        footer p { opacity: 0.8; }
+        footer a { color: white; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            h2.title, .apply h2 { font-size: 1.75rem; }
+            .split, .calc-box, form { grid-template-columns: 1fr; }
+            header .container { flex-direction: column; gap: 0.75rem; }
+            nav { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            nav a { margin-left: 0; }
+            section { padding: 3.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a class="logo" href="/">
+                <div class="logo-icon">V360</div>
+                Visibilita360
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="#come-funziona">Come funziona</a>
+                <a href="#guadagni">Guadagni</a>
+                <a href="#faq">FAQ</a>
+                <a href="#candidati" class="btn btn-orange" style="padding:0.5rem 1.1rem; margin-left:1.5rem;">Diventa partner</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Il tuo studio conosce i numeri dei clienti.<br><span>Noi mostriamo dove stanno nel mercato.</span></h1>
+            <p class="lead">Programma partner per commercialisti: offri ai tuoi clienti un'analisi di posizionamento con intelligenza artificiale e trasforma ogni bilancio in una conversazione di consulenza.</p>
+            <div class="hero-buttons">
+                <a href="#candidati" class="btn btn-blue">Candidati come partner</a>
+                <a href="#guadagni" class="btn btn-white" style="border:2px solid #2563eb;">Calcola quanto puoi guadagnare</a>
+            </div>
+            <div class="badges">
+                <span>Nessun costo di ingresso</span>
+                <span>Nessun obbligo di esclusiva</span>
+                <span>Nessuna competenza tecnica richiesta</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERCHE' -->
+    <section>
+        <div class="container">
+            <span class="eyebrow">Perché ti conviene</span>
+            <h2 class="title">Dalla tenuta contabile alla consulenza strategica</h2>
+            <p class="subtitle">I clienti si fidano già di te. Ti chiedono «come sto andando rispetto agli altri?» ma i soli dati contabili non rispondono a questa domanda.</p>
+
+            <div class="split">
+                <div class="panel before">
+                    <h3>Oggi</h3>
+                    <ul>
+                        <li>Il cliente ti chiede un parere sui prezzi e sui competitor e non hai uno strumento per rispondere</li>
+                        <li>Il rapporto resta confinato a scadenze e adempimenti</li>
+                        <li>Il tuo compenso dipende solo da tariffe a pratica, sempre sotto pressione</li>
+                        <li>Un cliente che cambia studio per 200 € in meno è un cliente perso</li>
+                    </ul>
+                </div>
+                <div class="panel after">
+                    <h3>Con Visibilita360</h3>
+                    <ul>
+                        <li>Consegni un report di posizionamento in 5 minuti, con il tuo nome sopra</li>
+                        <li>Apri conversazioni su pricing, margini e crescita</li>
+                        <li>Aggiungi un ricavo ricorrente che non dipende dalle ore lavorate</li>
+                        <li>Diventi il consulente che il cliente non vuole sostituire</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COME FUNZIONA -->
+    <section class="steps" id="come-funziona">
+        <div class="container">
+            <span class="eyebrow">Come funziona</span>
+            <h2 class="title">Operativo in quattro passi</h2>
+            <p class="subtitle">Non devi imparare niente di nuovo né cambiare il tuo modo di lavorare.</p>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <h3>Ti candidi</h3>
+                    <p>Compili il modulo in due minuti. Ti rispondiamo entro 48 ore lavorative e attiviamo il tuo accesso partner.</p>
+                </div>
+                <div class="step">
+                    <h3>Lo proponi ai clienti</h3>
+                    <p>Ricevi il tuo link personale e il kit pronto: messaggio, slide, scheda di una pagina. Scegli i clienti giusti con la nostra checklist.</p>
+                </div>
+                <div class="step">
+                    <h3>Il cliente ottiene il report</h3>
+                    <p>In 5 minuti il cliente inserisce azienda e competitor e ottiene posizionamento, pricing e opportunità. Tu lo commenti.</p>
+                </div>
+                <div class="step">
+                    <h3>Guadagni ogni mese</h3>
+                    <p>Per ogni cliente attivo maturi il tuo compenso ricorrente. Vedi tutto nella tua area partner, senza chiedere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODELLI -->
+    <section class="models" id="modelli">
+        <div class="container">
+            <span class="eyebrow">Tre modi di collaborare</span>
+            <h2 class="title">Scegli il modello adatto al tuo studio</h2>
+            <p class="subtitle">Non tutti gli studi vogliono incassare una provvigione. Per questo puoi scegliere come ricevere il valore.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Segnalatore</h3>
+                    <div class="for">Per chi vuole iniziare senza impegno</div>
+                    <div class="big">20%<small> ricorrente</small></div>
+                    <ul>
+                        <li>Link personale da condividere</li>
+                        <li>Compenso sul canone mensile dei clienti attivi</li>
+                        <li>Kit di comunicazione base</li>
+                        <li>Pagamento mensile con rendicontazione</li>
+                    </ul>
+                </div>
+
+                <div class="card featured">
+                    <span class="tag">CONSIGLIATO</span>
+                    <h3>Partner Consulente</h3>
+                    <div class="for">Per chi vuole fare consulenza sui report</div>
+                    <div class="big">30%<small> ricorrente</small></div>
+                    <ul>
+                        <li>Tutto il modello Segnalatore</li>
+                        <li>Report con il logo e il nome dello studio</li>
+                        <li>Sessione di formazione di 45 minuti</li>
+                        <li>Analisi di prova gratuite da offrire ai clienti</li>
+                        <li>Supporto dedicato per i tuoi clienti</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Valore al cliente</h3>
+                    <div class="for">Per chi preferisce non incassare provvigioni</div>
+                    <div class="big">−20%<small> al tuo cliente</small></div>
+                    <ul>
+                        <li>La tua quota diventa uno sconto per il cliente</li>
+                        <li>Nessun compenso a tuo carico: solo valore aggiunto</li>
+                        <li>Ideale per fidelizzare e fare da leva commerciale</li>
+                        <li>Accesso a tutti i vantaggi del Partner Consulente</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="note">Le percentuali sono calcolate sul canone mensile pagato dal cliente per tutta la durata dell'abbonamento.</p>
+        </div>
+    </section>
+
+    <!-- CALCOLATORE -->
+    <section class="calc" id="guadagni">
+        <div class="container">
+            <span class="eyebrow">Fai due conti</span>
+            <h2 class="title">Quanto può valere per il tuo studio</h2>
+            <p class="subtitle">Bastano pochi clienti per ottenere un ricavo ricorrente che si somma a quello esistente.</p>
+
+            <div class="calc-box">
+                <div>
+                    <div class="row">
+                        <label for="clients">Clienti che attivano Visibilita360: <span class="val" id="clientsVal">10</span></label>
+                        <input type="range" id="clients" min="1" max="100" value="10">
+                    </div>
+                    <div class="row">
+                        <label for="plan">Piano scelto dai clienti</label>
+                        <select id="plan">
+                            <option value="49">Basic — €49/mese</option>
+                            <option value="75" selected>Professional — €75/mese</option>
+                        </select>
+                    </div>
+                    <div class="row" style="margin-bottom:0;">
+                        <label for="model">Modello di collaborazione</label>
+                        <select id="model">
+                            <option value="0.20">Segnalatore (20%)</option>
+                            <option value="0.30" selected>Partner Consulente (30%)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="result">
+                    <div class="lbl">Ricavo mensile ricorrente</div>
+                    <div class="num" id="monthly">€225</div>
+                    <hr>
+                    <div class="lbl">In un anno</div>
+                    <div class="num sm" id="yearly">€2.700</div>
+                    <div class="disclaimer">Stima a titolo illustrativo, su canoni mensili e clienti che restano attivi per 12 mesi.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASI D'USO -->
+    <section class="usecases">
+        <div class="container">
+            <span class="eyebrow">Quando proporlo</span>
+            <h2 class="title">Quattro momenti in cui il cliente è pronto</h2>
+            <p class="subtitle">Non serve venderlo a tutti. Funziona nei momenti in cui il cliente si sta già facendo una domanda.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Chiusura del bilancio</h3>
+                    <p>Il fatturato è cresciuto o calato e il cliente vuole capire se è colpa sua o del mercato.</p>
+                    <span class="trigger">Frase d'apertura: «Vuoi vedere come stai rispetto ai tuoi concorrenti?»</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Revisione dei prezzi</h3>
+                    <p>Il cliente deve alzare i listini o teme di perdere clienti. Il report indica la fascia di prezzo ottimale.</p>
+                    <span class="trigger">Frase d'apertura: «Prima di cambiare i prezzi guardiamo cosa fanno gli altri.»</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Nuova attività o apertura</h3>
+                    <p>Chi avvia un'impresa ha bisogno di sapere dove collocarsi prima di investire: è il cliente più ricettivo.</p>
+                    <span class="trigger">Frase d'apertura: «Prima di fare il business plan, vediamo il mercato.»</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏦</div>
+                    <h3>Richiesta di finanziamento</h3>
+                    <p>Banche e finanziatori valutano la posizione di mercato. Il report è un allegato utile al piano.</p>
+                    <span class="trigger">Frase d'apertura: «Alla banca serve capire perché il tuo progetto regge.»</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KIT -->
+    <section class="kit">
+        <div class="container">
+            <span class="eyebrow">Cosa ricevi</span>
+            <h2 class="title">Il kit del partner</h2>
+            <p class="subtitle">Tutto quello che serve per iniziare senza produrre nulla da zero.</p>
+
+            <div class="kit-grid">
+                <div class="kit-item"><strong>🔗 Link personale tracciato</strong><span>Ogni cliente che arriva dal tuo link è collegato a te.</span></div>
+                <div class="kit-item"><strong>✉️ Modelli di messaggio</strong><span>Email e WhatsApp pronti da copiare per proporlo ai clienti.</span></div>
+                <div class="kit-item"><strong>📄 Scheda di una pagina</strong><span>Da allegare alle comunicazioni dello studio o stampare.</span></div>
+                <div class="kit-item"><strong>🖥️ Slide per il colloquio</strong><span>Per presentare il servizio durante una riunione di bilancio.</span></div>
+                <div class="kit-item"><strong>🎓 Formazione operativa</strong><span>45 minuti per imparare a leggere e commentare un report.</span></div>
+                <div class="kit-item"><strong>📊 Area partner</strong><span>Clienti collegati, stato degli abbonamenti e compensi maturati.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container narrow">
+            <span class="eyebrow">Domande frequenti</span>
+            <h2 class="title">Prima di candidarti</h2>
+            <p class="subtitle">Le risposte alle domande che ci fanno più spesso gli studi.</p>
+
+            <details>
+                <summary>Devo avere competenze di marketing o tecnologia?</summary>
+                <p>No. Il cliente compila un wizard guidato e ottiene il report da solo. A te serve soltanto conoscere il cliente e commentare i risultati.</p>
+            </details>
+            <details>
+                <summary>È compatibile con il codice deontologico della professione?</summary>
+                <p>Per questo offriamo anche il modello «Valore al cliente», dove non incassi alcun compenso e la tua quota diventa uno sconto per il cliente. Ti consigliamo comunque di verificare con il tuo Ordine e il tuo consulente la compatibilità con le regole professionali applicabili al tuo studio.</p>
+            </details>
+            <details>
+                <summary>Chi gestisce i dati dei miei clienti?</summary>
+                <p>Il cliente inserisce direttamente i dati della propria azienda e ne resta titolare. Tu non devi caricare né trasferirci documenti contabili: vedi solo i dati che il cliente sceglie di condividere con te.</p>
+            </details>
+            <details>
+                <summary>Quando e come vengo pagato?</summary>
+                <p>Con cadenza mensile, sulla base dei canoni effettivamente incassati dai clienti che hai portato, con un rendiconto dettagliato nell'area partner. Le modalità di fatturazione ti vengono indicate in fase di attivazione.</p>
+            </details>
+            <details>
+                <summary>Cosa succede se il cliente disdice?</summary>
+                <p>Il compenso cessa con la fine dell'abbonamento del cliente. Finché resta attivo, continui a maturare la tua quota.</p>
+            </details>
+            <details>
+                <summary>Ho vincoli di esclusiva o obiettivi minimi?</summary>
+                <p>Nessuno. Puoi proporre Visibilita360 solo ai clienti per cui ha senso e continuare a collaborare con altri strumenti.</p>
+            </details>
+            <details>
+                <summary>Posso provarlo prima di proporlo ai clienti?</summary>
+                <p>Sì. Appena attivato, puoi eseguire un'analisi su un tuo cliente di prova o sul tuo stesso studio per vedere il report con i tuoi occhi.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- CANDIDATURA -->
+    <section class="apply" id="candidati">
+        <div class="container narrow">
+            <h2>Candidati al programma partner</h2>
+            <p class="sub">Ti rispondiamo entro 48 ore lavorative con le istruzioni per attivare il tuo accesso.</p>
+
+            <form id="partnerForm">
+                <div>
+                    <label for="nome">Nome e cognome *</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div>
+                    <label for="studio">Nome dello studio *</label>
+                    <input type="text" id="studio" name="studio" required>
+                </div>
+                <div>
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="telefono">Telefono</label>
+                    <input type="tel" id="telefono" name="telefono">
+                </div>
+                <div>
+                    <label for="citta">Città</label>
+                    <input type="text" id="citta" name="citta">
+                </div>
+                <div>
+                    <label for="clienti">Clienti attivi dello studio</label>
+                    <select id="clienti" name="clienti">
+                        <option value="">Seleziona</option>
+                        <option>Fino a 50</option>
+                        <option>Da 51 a 150</option>
+                        <option>Da 151 a 400</option>
+                        <option>Oltre 400</option>
+                    </select>
+                </div>
+                <div class="full">
+                    <label for="interesse">Modello che ti interessa</label>
+                    <select id="interesse" name="interesse">
+                        <option>Partner Consulente (consigliato)</option>
+                        <option>Segnalatore</option>
+                        <option>Valore al cliente (sconto ai clienti)</option>
+                        <option>Non so ancora, vorrei parlarne</option>
+                    </select>
+                </div>
+                <div class="full">
+                    <label for="note">Note (facoltative)</label>
+                    <textarea id="note" name="note" rows="3" placeholder="Es. tipologia di clienti, settori principali, domande"></textarea>
+                </div>
+                <div class="full consent">
+                    <input type="checkbox" id="privacy" required>
+                    <label for="privacy" style="font-weight:normal; margin:0;">Acconsento al trattamento dei dati per essere ricontattato in merito al programma partner. *</label>
+                </div>
+                <div class="full">
+                    <button type="submit" class="btn btn-blue" style="width:100%;">Invia candidatura</button>
+                </div>
+                <div class="full form-msg" id="formMsg"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Visibilita360. Tutti i diritti riservati. | <a href="/">Torna alla home</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // ---------------------------------------------------------------
+        // CONFIGURAZIONE: modifica qui email di destinazione e percentuali
+        // (le percentuali nelle card sono scritte anche nell'HTML sopra)
+        // ---------------------------------------------------------------
+        const PARTNER_EMAIL = 'partner@visibilita360.com';
+
+        // Calcolatore guadagni
+        const clients = document.getElementById('clients');
+        const plan = document.getElementById('plan');
+        const model = document.getElementById('model');
+        const fmt = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+
+        function recalc() {
+            const n = parseInt(clients.value, 10);
+            const monthly = n * parseFloat(plan.value) * parseFloat(model.value);
+            document.getElementById('clientsVal').textContent = n;
+            document.getElementById('monthly').textContent = fmt.format(monthly);
+            document.getElementById('yearly').textContent = fmt.format(monthly * 12);
+        }
+        [clients, plan, model].forEach(el => el.addEventListener('input', recalc));
+        recalc();
+
+        // Candidatura: apre il client di posta con i dati precompilati
+        // (da sostituire con un endpoint API quando disponibile)
+        document.getElementById('partnerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const f = new FormData(this);
+            const body = [
+                'Nuova candidatura partner commercialista',
+                '',
+                'Nome: ' + f.get('nome'),
+                'Studio: ' + f.get('studio'),
+                'Email: ' + f.get('email'),
+                'Telefono: ' + (f.get('telefono') || '-'),
+                'Città: ' + (f.get('citta') || '-'),
+                'Clienti attivi: ' + (f.get('clienti') || '-'),
+                'Modello: ' + f.get('interesse'),
+                'Note: ' + (f.get('note') || '-')
+            ].join('\n');
+            const subject = 'Candidatura partner - ' + f.get('studio');
+            window.location.href = 'mailto:' + PARTNER_EMAIL +
+                '?subject=' + encodeURIComponent(subject) +
+                '&body=' + encodeURIComponent(body);
+            const msg = document.getElementById('formMsg');
+            msg.textContent = 'Si è aperto il tuo programma di posta: invia il messaggio per completare la candidatura.';
+            msg.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
