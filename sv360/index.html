@@ -163,6 +163,9 @@
         footer p { opacity: .8; }
         footer a { color: white; }
 
+        .demo-note { margin-top:1rem; font-size:.9rem; color:var(--muted); }
+        .demo-note strong { color:var(--c1); font-family:var(--font-ui); }
+        .closing .demo-note { margin:-.75rem 0 1.5rem; }
         .hidden { display: none !important; }
 
         @media (max-width: 768px) {
@@ -337,6 +340,7 @@
                 <a href="#" data-booking class="btn btn-outline">Prenota una call di 15 minuti</a>
             </div>
             <p class="reassure">Senza abbonamento, paghi solo le chiamate gestite. <strong>10 chiamate di prova gratis</strong></p>
+            <p class="demo-note" data-demo-note></p>
         </div>
     </section>
 
@@ -477,6 +481,7 @@
             <span class="eyebrow">Domande frequenti</span>
             <h2 class="title">Prima di provarlo</h2>
             <p class="subtitle">Le domande che ci fanno più spesso i colleghi.</p>
+            <details><summary>Come provo la demo?</summary><p>Chiama il numero demo e premi 9. Ogni numero di telefono può fare una sola chiamata di prova: se vuoi rifarla o farla provare a un collega, prenota la call di 15 minuti e te la facciamo vedere. Le 10 chiamate di prova gratuite sono un'altra cosa: sono le chiamate vere dei tuoi clienti, una volta attivato il servizio sul tuo studio.</p></details>
             <details><summary>I clienti capiscono che parlano con un'IA?</summary><p>Sì. L'assistente risponde con il nome del tuo studio e si presenta fin dall'inizio come assistente virtuale. Nessuno viene ingannato, e questo costruisce fiducia.</p></details>
             <details><summary>Devo cambiare numero o centralino?</summary><p>No. Il numero resta il vostro: basta una SIM dello studio, attiviamo l'inoltro delle chiamate e configuriamo tutto noi.</p></details>
             <details><summary>Si integra con il mio gestionale?</summary><p>Oggi no: nessuna integrazione con il gestionale. L'assistente lavora sulle informazioni che gli fornisci tu e non legge i dati del gestionale.</p></details>
@@ -539,6 +544,7 @@
                 <a href="#" data-demo class="btn btn-white">📞 Chiama il numero demo</a>
                 <a href="#" data-booking class="btn btn-ghost">Prenota una call di 15 minuti</a>
             </div>
+            <p class="demo-note" data-demo-note></p>
             <div class="contacts">
                 <span>✉️ <a href="#" id="contactEmail"></a></span>
                 <span>☎️ <a href="#" id="contactPhone"></a></span>
@@ -562,7 +568,10 @@
     // restano nascoste o con testo generico. Nulla viene inventato.
     // =====================================================================
     const CONFIG = {
-        DEMO_PHONE: '',            // numero demo, es. '+390212345678'
+        DEMO_PHONE: '',            // numero demo Telnyx, es. '+390212345678'
+        DEMO_PHONE_DISPLAY: '',    // come si legge sulla pagina, es. '02 1234 5678'
+        DEMO_KEY: '9',             // tasto da premere per entrare nella demo
+        DEMO_LIMIT: 'Una chiamata di prova per numero di telefono.',            // numero demo, es. '+390212345678'
         BOOKING_URL: '',           // link Calendly o simile
         CONTACT_EMAIL: 'info@studiovirtuale360.it',
         CONTACT_PHONE: '',         // telefono dello studio/azienda
@@ -611,6 +620,13 @@
     $$('[data-booking]').forEach(a => {
         if (CONFIG.BOOKING_URL) { a.href = CONFIG.BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; }
         else a.href = '#call';
+    });
+
+    // Nota demo: numero, tasto da premere, limite
+    $$('[data-demo-note]').forEach(el => {
+        const num = CONFIG.DEMO_PHONE_DISPLAY ? 'Chiama lo <strong>' + CONFIG.DEMO_PHONE_DISPLAY + '</strong> e ' : '';
+        const key = 'premi <strong>' + CONFIG.DEMO_KEY + '</strong> per la demo.';
+        el.innerHTML = (num ? num + key : key.charAt(0).toUpperCase() + key.slice(1)) + (CONFIG.DEMO_LIMIT ? ' ' + CONFIG.DEMO_LIMIT : '');
     });
 
     // Contatti
